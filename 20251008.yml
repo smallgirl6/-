@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Minimal EventBridge Rule test - using RESOLVE:SSM syntax
+
+Resources:
+  ResolveEventRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "{{resolve:ssm:/sys}}-{{resolve:ssm:/env}}-rule"
+      Description: Minimal EventBridge rule (resolve SSM parameters directly)
+      EventPattern:
+        source:
+          - "aws.ec2"
+      State: ENABLED
+      Tags:
+        - Key: Name
+          Value: !Sub "{{resolve:ssm:/sys}}-{{resolve:ssm:/env}}-rule"
+        - Key: Owner
+          Value: "Nichihying"
+        - Key: TEST
+          Value: "New"
+
+Outputs:
+  EventRuleName:
+    Description: EventBridge Rule Name
+    Value: !Sub "{{resolve:ssm:/sys}}-{{resolve:ssm:/env}}-rule"
